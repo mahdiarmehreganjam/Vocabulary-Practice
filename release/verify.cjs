@@ -1,0 +1,6 @@
+const cfg=require('../build/payload/config.json')
+const {verify,checkFile}=require('../desktop/updater.cjs')
+const info=verify(require('../build/update.json'),{...cfg,version:'0.0.0'})
+require('node:assert/strict').equal(info.version,cfg.version)
+checkFile(require('fs').readFileSync('build/Vocabulary-Setup-x64.exe'),info)
+console.log('Verified',info.version)

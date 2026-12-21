@@ -1,0 +1,15 @@
+services:
+  accounts:
+    build: .
+    env_file: .env
+    restart: unless-stopped
+    volumes:
+      - progress:/data
+    ports:
+      - "127.0.0.1:8080:8080"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    mem_limit: 768m
+volumes:
+  progress:

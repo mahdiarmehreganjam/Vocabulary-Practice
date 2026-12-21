@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10152d">
+  <meta name="description" content="تمرین کلمات و واژه‌های فارسی، عربی و انگلیسی یازدهم">
+  <title>تمرین کلمات و واژه‌ها</title><link rel="stylesheet" href="/style.css"></head><body class="dark">  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#" id="homeLink"><span class="monogram" aria-hidden="true"><i></i><i></i><i></i></span><span class="brand-text"><strong>تمرین کلمات و واژه‌ها</strong></span></a>
+      <div class="header-right"><button class="header-button" hidden id="manage">مدیریت کاربران</button><button class="header-button" id="logout">خروج</button>
+        <button id="progressButton" class="header-button" type="button"><span class="progress-glyph" aria-hidden="true"><i></i><i></i><i></i></span><span>پیشرفت من</span></button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="workspace-header">
+      <section class="page-intro">
+        <p class="eyebrow" id="subjectContext">پایه یازدهم</p>
+        <h1 id="pageTitle">واژه‌های فارسی</h1>
+        <p id="pageSubtitle">تمام واژه‌های انتخاب‌شده، درس‌به‌درس و دسته‌بندی‌شده.</p>
+      </section>
+      <div class="subject-bar" aria-label="انتخاب موضوع">
+        <button data-subject="fa" class="subject active"><span class="subject-letter">ف</span><span class="subject-name">فارسی<small>ستایش تا درس ۸</small></span><span class="subject-size" id="faCount"></span></button>
+        <button data-subject="en" class="subject"><span class="subject-letter latin">En</span><span class="subject-name">انگلیسی<small>Vision 2 · درس ۱ و ۲</small></span><span class="subject-size" id="enCount"></span></button>
+        <button data-subject="ar" class="subject"><span class="subject-letter">ع</span><span class="subject-name">عربی ریاضی و تجربی<small>یازدهم · درس ۱ تا ۴</small></span><span class="subject-size" id="arCount"></span></button>
+      </div>
+    </div>
+    <div class="workspace-frame">
+    <nav class="tabs" aria-label="حالت مطالعه">
+      <button data-mode="table" class="tab active">همهٔ واژه‌ها</button>
+      <button data-mode="flash" class="tab">فلش‌کارت</button>
+      <button data-mode="exam" class="tab">آزمون</button>
+      <button data-mode="spelling" class="tab" id="spellingTab" hidden>تمرین املا</button>
+      <button data-mode="stats" class="tab">پیشرفت</button>
+      <div class="scope-summary"><strong id="scopeCount">۰</strong><span>کارت</span></div>
+    </nav>
+    <section class="filter-panel" id="filterPanel" aria-label="فیلتر مطالعه">
+      <div class="filter-field"><label for="lessonSelect">درس</label><div class="select-wrap"><select id="lessonSelect"></select></div></div>
+      <div class="filter-field"><label for="categorySelect">دستهٔ واژگان</label><div class="select-wrap"><select id="categorySelect"></select></div></div>
+      <div class="filter-field" id="levelField"><label for="levelSelect">سطح</label><div class="select-wrap"><select id="levelSelect"><option value="all">همهٔ سطوح</option><option value="easy">آسان</option><option value="medium">متوسط</option><option value="hard">سخت</option></select></div></div>
+      <div class="filter-field" id="reviewField"><label for="reviewSelect">وضعیت</label><div class="select-wrap"><select id="reviewSelect"><option value="all">همهٔ وضعیت‌ها</option><option value="new">مطالعه‌نشده</option><option value="review">نیاز به مرور</option><option value="known">یادگرفته‌شده</option></select></div></div>
+      <button id="shuffleButton" class="outline-button" type="button" hidden><span class="shuffle-glyph">⤨</span>تصادفی</button>
+    </section>
+    <section id="tableView" class="view">
+      <div class="table-toolbar">
+        <div class="search"><span class="search-icon" aria-hidden="true">⌕</span><input id="searchBox" type="search" placeholder="جست‌وجو در واژه‌ها و معنی‌ها" autocomplete="off" aria-label="جست‌وجو"><span id="searchCount" class="caption"></span></div>
+        <div class="table-actions"><button class="outline-button" id="tableExam">آزمون از این مجموعه</button><button class="gold-button" id="tableFlash">شروع مرور</button></div>
+      </div>
+      <div class="table-wrap">
+        <table class="vocab-table">
+          <thead><tr><th>واژه / عبارت</th><th id="tableAnswerHeading">معنی / همراه املایی</th><th>درس و دسته</th><th>سطح</th><th aria-label="وضعیت">وضعیت</th></tr></thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+        <div id="tableEmpty" class="empty" hidden><h2>واژه‌ای پیدا نشد</h2><p>فیلتر یا عبارت جست‌وجو را تغییر بده.</p></div>
+      </div>
+      <div class="table-footer"><span id="tableSummary"></span><span>برای تغییر وضعیت، روی علامت انتهای هر ردیف بزن.</span></div>
+    </section>
+    <section id="flashView" class="view" hidden>
+      <div class="study-top"><span id="cardCounter" class="counter"></span><div class="track"><div id="cardProgress" class="fill"></div></div><span id="cardCategory" class="caption"></span></div>
+      <button id="flashCard" class="flash-card" type="button" aria-label="چرخاندن فلش‌کارت" aria-pressed="false">
+        <div id="cardInner" class="card-inner">
+          <div class="card-face card-front">
+            <div class="face-edge"><span id="frontLesson"></span><span id="cardLevel" class="level-pill"></span></div>
+            <div class="card-center"><span class="card-label" id="cardPrompt">معنی را به خاطر بیاور</span><strong id="cardFront" class="card-word"></strong></div>
+            <div class="face-edge"><span id="cardStatus" class="caption"></span><span class="flip-hint">برای دیدن پاسخ کلیک کن <b>↻</b></span></div>
+          </div>
+          <div class="card-face card-back">
+            <div class="face-edge"><span>پاسخ</span><span id="backLesson"></span></div>
+            <div class="card-center"><span id="cardBackWord" class="card-label"></span><strong id="cardBack" class="card-answer"></strong></div>
+            <div class="face-edge"><span></span><span class="flip-hint">بازگشت به سؤال <b>↻</b></span></div>
+          </div>
+        </div>
+      </button>
+      <div id="flashEmpty" class="empty" hidden><h2>کارتی برای مرور نیست</h2><p>فیلترهای مجموعه را تغییر بده.</p></div>
+      <div class="flash-actions" id="flashActions"><button class="square-button" id="prevButton" aria-label="کارت قبلی">›</button><button class="review-button" id="reviewButton"><span>↻</span>نیاز به مرور</button><button class="known-button" id="knownButton"><span>✓</span>یاد گرفتم</button><button class="square-button" id="nextButton" aria-label="کارت بعدی">‹</button></div>
+      <div class="shortcut">میانبر: <kbd>Space</kbd> چرخاندن کارت · <kbd>←</kbd><kbd>→</kbd> حرکت میان کارت‌ها</div>
+    </section>
+    <section id="spellingView" class="view" hidden>
+      <div class="difficulty-bar"><div><strong>سطح تمرین املا</strong><small>هر واژه فقط در یکی از سطوح قرار دارد.</small></div><div class="difficulty-segments" id="spellLevels"><button data-spell-level="easy">آسان <span id="spellEasyCount"></span></button><button data-spell-level="medium" class="active">متوسط <span id="spellMediumCount"></span></button><button data-spell-level="hard">سخت <span id="spellHardCount"></span></button></div></div>
+      <div class="activity-card" id="spellPanel">
+        <div class="activity-header"><span class="caption" id="spellLesson"></span><span class="level-pill" id="spellLevel"></span></div>
+        <div class="spell-content">
+          <h2>حروف حذف‌شده را کامل کن</h2>
+          <div id="letterBoard" class="letter-board" dir="ltr" aria-label="تمرین حروف"></div>
+          <div class="meaning-prompt"><span>معنی</span><strong id="spellMeaning"></strong></div>
+          <div id="spellResult" role="status" class="spell-result" hidden></div>
+        </div>
+        <div class="activity-footer"><span id="spellSubtext" class="caption"></span><button id="spellSubmit" class="gold-button">ثبت پاسخ</button><button id="spellNext" class="gold-button" hidden>سؤال بعدی</button></div>
+      </div>
+      <div id="spellEmpty" class="empty" hidden><h2>واژه‌ای در این سطح و مجموعه نیست</h2><p>سطح یا دستهٔ دیگری را انتخاب کن.</p></div>
+    </section>
+    <section id="examView" class="view" hidden>
+      <div id="examSetup" class="activity-card exam-setup">
+        <div class="activity-header"><span class="level-pill">آزمون تصادفی</span><span class="caption" id="examAvailable"></span></div>
+        <div class="exam-intro"><h2>چقدر واژه‌ها را یاد گرفتی؟</h2><p id="examIntroText">از واژه‌ها و معنی‌ها به سؤال‌های چندگزینه‌ای پاسخ بده.</p></div>
+        <div class="exam-settings">
+          <div class="filter-field"><label for="examDifficulty">نوع آزمون</label><div class="select-wrap"><select id="examDifficulty"><option value="progressive">تصاعدی — آسان تا سخت</option><option value="easy">فقط آسان</option><option value="medium">فقط متوسط</option><option value="hard">فقط سخت</option><option value="all">ترکیب تصادفی همهٔ سطوح</option></select></div></div>
+          <div class="filter-field"><label for="examCount">تعداد سؤال</label><div class="select-wrap"><select id="examCount"><option value="5">۵ سؤال</option><option value="10" selected>۱۰ سؤال</option><option value="15">۱۵ سؤال</option><option value="20">۲۰ سؤال</option></select></div></div>
+        </div>
+        <div class="exam-level-counts" id="examLevelCounts"></div>
+        <div class="activity-footer"><span class="caption">سؤال‌ها در هر آزمون تغییر می‌کنند.</span><button class="gold-button" id="startExam">شروع آزمون</button></div>
+      </div>
+      <div id="examQuestionView" hidden>
+        <div class="study-top"><span class="counter" id="examCounter"></span><div class="track"><div id="examBar" class="fill"></div></div><span id="examScore" class="caption"></span></div>
+        <div class="activity-card exam-question">
+          <div class="activity-header"><span id="examTopic" class="caption"></span><span id="examQuestionLevel" class="level-pill"></span></div>
+          <div class="question-content"><span id="examQuestionPrompt" class="card-label"></span><h2 id="examQuestionText"></h2><div class="answer-options" id="answerOptions"></div></div>
+          <div id="examFeedback" class="exam-feedback" role="status" hidden></div>
+          <div class="activity-footer"><button id="endExam" class="text-button">پایان آزمون</button><button id="examNext" class="gold-button" disabled>سؤال بعدی</button></div>
+        </div>
+      </div>
+      <div id="examResultView" class="activity-card exam-result" hidden>
+        <div class="result-score"><strong id="examFinalScore"></strong><span>امتیاز نهایی</span></div>
+        <h2 id="examFinalTitle"></h2><p id="examFinalDescription"></p>
+        <div id="examMissed" class="missed-list"></div>
+        <div class="activity-footer"><button id="reviewMissed" class="outline-button">مرور اشتباه‌ها</button><button id="newExam" class="gold-button">آزمون جدید</button></div>
+      </div>
+    </section>
+    <section id="statsView" class="view" hidden>
+      <div id="statGrid" class="stat-grid"></div>
+      <div class="activity-card stats-card"><h2>پیشرفت درس‌ها</h2><div id="lessonProgress"></div></div>
+      <div class="table-footer"><span>پیشرفت روی همین دستگاه ذخیره می‌شود.</span><button id="resetProgress" class="text-button danger">پاک کردن پیشرفت</button></div>
+    </section>
+    </div>
+  </main><div class="updates"><button id="update" class="outline-button">بررسی به‌روزرسانی</button> <span role="status" id="updateNote"></span></div><footer class="site-footer" dir="ltr">
+  <p>&copy; 2026 Mahdiar Mehregan Jam. All rights reserved.</p>
+</footer>  <div id="toast" class="toast" role="status" hidden></div><p hidden id="warning" role="alert"></p><dialog id="panel" class="sheet"><button class="outline-button" id="closePanel">بستن</button><h2>مدیریت کاربران</h2><form id="credentials"><label>نام کاربری<input id="username" minlength="2" maxlength="32" required autocomplete="off" dir="auto"></label>
+<label>رمز عبور<input id="password" type="password" required minlength="12" maxlength="128" autocomplete="new-password" placeholder="حداقل ۱۲ نویسه"></label>
+
+<label>نقش حساب<select id="role"><option value="student">دانش‌آموز</option><option value="admin">مدیر</option></select></label><button class="gold-button" id="submitUser">افزودن حساب</button><p role="status" id="notice"></p></form><select id="group" aria-label="فیلتر حساب‌ها"><option value="all">همهٔ حساب‌ها</option><option value="admins">مدیران</option><option value="students">دانش‌آموزان</option></select><h3 id="total"></h3><ul id="people"></ul></dialog><dialog id="resetBox" class="sheet"><form id="resetForm"><h2 id="resetTitle"></h2><input id="newPass" type="password" required minlength="12" maxlength="128" autocomplete="new-password" placeholder="حداقل ۱۲ نویسه"><button class="gold-button">ذخیره رمز</button><button type="button" class="outline-button" id="cancelReset">انصراف</button></form></dialog><script src="/study.js"></script><script src="/account.js"></script></body></html>

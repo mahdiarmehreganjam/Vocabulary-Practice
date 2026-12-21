@@ -1,0 +1,5 @@
+*
+!service
+!service/*.cjs
+!web
+!web/cards.json

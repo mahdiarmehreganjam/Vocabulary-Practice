@@ -1,0 +1,9 @@
+*.sqlite*
+*.pem
+.env*
+build/
+node_modules/
+web/cards.json
+accounts.v1
+*.exe
+*.zip
