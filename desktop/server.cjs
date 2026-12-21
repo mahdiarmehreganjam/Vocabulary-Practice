@@ -44,7 +44,7 @@ const server=http.createServer(async(req,res)=>{
  if(!remoteKey&&p!=='/login')return reply(401,{error:'ورود لازم است'})
  const key=remoteKey
  if(p==='/logout')remoteKey=undefined
- const response=await fetch(config.origin+p,{method:'POST',redirect:'error',signal:AbortSignal.timeout(30000),headers:{'Content-Type':'application/json',...(key?{Authorization:'Bearer '+key}:{})},body:raw})
+ const response=await fetch(config.origin+p,{method:'POST',redirect:'error',signal:AbortSignal.timeout(110000),headers:{'Content-Type':'application/json',...(key?{Authorization:'Bearer '+key}:{})},body:raw})
  const data=await response.json()
  if(p==='/login'&&response.ok){
  if(!/^[a-f0-9]{64}$/.test(data.sid))throw Error()

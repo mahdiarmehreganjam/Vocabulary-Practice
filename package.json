@@ -1,0 +1,13 @@
+{
+  "name": "vocabulary-practice",
+  "private": true,
+  "version": "2.0.0",
+  "license": "MIT",
+  "scripts": {
+    "start": "node service/main.cjs",
+    "test": "node --test tests/online.test.cjs"
+  },
+  "dependencies": {
+    "@libsql/client": "0.18.0"
+  }
+}

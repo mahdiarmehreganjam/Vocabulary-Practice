@@ -13,8 +13,8 @@ async function account(name,pass,admin){
  return {name,id:crypto.randomUUID(),admin,salt,digest:await derive(pass,salt)}
 }
 function service(repo,filename){
- const db=new DatabaseSync(filename)
- db.exec("CREATE TABLE IF NOT EXISTS progress (id TEXT PRIMARY KEY, rev INTEGER DEFAULT 0, state TEXT DEFAULT '{}')")
+ const db=typeof filename==="string"?new DatabaseSync(filename):filename
+ const ready=db.exec("CREATE TABLE IF NOT EXISTS progress (id TEXT PRIMARY KEY, rev INTEGER DEFAULT 0, state TEXT DEFAULT '{}')")
  const sessions=new Map(),rates=new Map()
  const bad=(code,error)=>({code,data:{error}})
  const ok=(data={})=>({code:200,data})
@@ -27,6 +27,7 @@ function service(repo,filename){
  let busy=0,writes=Promise.resolve()
  function publicInfo({id,name,admin}){return {id,name,admin}}
  async function run(path,b,key){
+ await ready
  const name=typeof b.name==='string'?b.name.trim().normalize('NFC'):''
  if(path==='/login'){
  if(!valid(name)||!password(b.pass))return bad(401,'نام کاربری یا رمز اشتباه است')
@@ -40,7 +41,7 @@ function service(repo,filename){
  if(!u||!crypto.timingSafeEqual(Buffer.from(check,'hex'),Buffer.from(u.digest,'hex')))return bad(401,'نام کاربری یا رمز اشتباه است')
  const sid=token()
  sessions.set(sid,{...publicInfo(u),until:Date.now()+28800000})
- db.prepare('INSERT OR IGNORE INTO progress(id) VALUES(?)').run(u.id)
+ await db.prepare('INSERT OR IGNORE INTO progress(id) VALUES(?)').run(u.id)
  return ok({sid})
  }finally{busy--}
  }
@@ -48,10 +49,10 @@ function service(repo,filename){
  if(!u||u.until<=Date.now())return expired()
  if(path==='/logout'){sessions.delete(key);return ok()}
  if(path==='/ping')return ok({id:u.id})
- if(path==='/me')return ok({...publicInfo(u),...db.prepare('SELECT state,rev FROM progress WHERE id=?').get(u.id)})
+ if(path==='/me')return ok({...publicInfo(u),...await db.prepare('SELECT state,rev FROM progress WHERE id=?').get(u.id)})
  if(path==='/state'){
  if(!Number.isSafeInteger(b.rev)||!b.state||typeof b.state!=='object'||Array.isArray(b.state))return bad(400,'داده نامعتبر')
- if(!db.prepare('UPDATE progress SET state=?,rev=rev+1 WHERE id=? AND rev=?').run(JSON.stringify(b.state),u.id,b.rev).changes)return bad(409,'تغییر هم‌زمان در صفحه دیگر. صفحه را تازه کنید.')
+ if(!(await db.prepare('UPDATE progress SET state=?,rev=rev+1 WHERE id=? AND rev=?').run(JSON.stringify(b.state),u.id,b.rev)).changes)return bad(409,'تغییر هم‌زمان در صفحه دیگر. صفحه را تازه کنید.')
  return ok()
  }
  if(!u.admin)return denied()
@@ -77,7 +78,7 @@ function service(repo,filename){
  }
  await repo.write(dir)
  if(path!=='/add')revoke(b.id)
- if(path==='/remove')db.prepare('DELETE FROM progress WHERE id=?').run(b.id)
+ if(path==='/remove')await db.prepare('DELETE FROM progress WHERE id=?').run(b.id)
  return ok()
  }
  let generation=0

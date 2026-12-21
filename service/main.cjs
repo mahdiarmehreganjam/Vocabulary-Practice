@@ -9,8 +9,9 @@ async function start(){
  console.log('Initial directory created. Remove FIRST_ADMIN and FIRST_PASSWORD.')
  return
  }
- const api=service(repo,env.DB_FILE||'progress.sqlite')
- const cards=fs.readFileSync(env.CARD_FILE||path.join(__dirname,'../web/cards.json'),'utf8')
+ if(env.RENDER&&!env.TURSO_DATABASE_URL)throw Error('Persistent database required')
+ const api=service(repo,env.TURSO_DATABASE_URL?require('./turso.cjs')(env):env.DB_FILE||'progress.sqlite')
+ const cards=env.CARDS_GZIP?require('node:zlib').gunzipSync(Buffer.from(env.CARDS_GZIP,'base64')).toString():fs.readFileSync(env.CARD_FILE||path.join(__dirname,'../web/cards.json'),'utf8')
  if(!JSON.parse(cards).length)throw Error('Missing cards')
  const allowed=new Set(['/login','/logout','/ping','/me','/users','/state','/add','/remove','/role','/reset','/cards.json'])
  const server=http.createServer(async(req,res)=>{

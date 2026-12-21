@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: vocabulary-practice-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev --ignore-scripts
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeployTrigger: off
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: BIND
+        value: "0.0.0.0"
+      - key: ACCOUNT_REPO
+        value: mahdiarmehreganjam/Vocabulary-Accounts
+      - key: ACCOUNT_TOKEN
+        sync: false
+      - key: ACCOUNT_KEY
+        sync: false
+      - key: TURSO_DATABASE_URL
+        sync: false
+      - key: TURSO_AUTH_TOKEN
+        sync: false
+      - key: CARDS_GZIP
+        sync: false

@@ -80,3 +80,18 @@ test('signature, platform, hash, version downgrade and tampering',()=>{
  assert.equal(newer('2.0.0','2.0.0'),false)
  assert.throws(()=>newer('../3','1.0.0'))
 })
+test('persistent progress through async database adapter',async t=>{
+ const db=new (require('node:sqlite').DatabaseSync)(':memory:')
+ const adapter=require('../service/turso.cjs')({TURSO_DATABASE_URL:'libsql://sample.turso.io',TURSO_AUTH_TOKEN:'fake'},()=>({
+ async execute(q){if(typeof q==='string')return db.exec(q)
+ const stmt=db.prepare(q.sql)
+ return q.sql.startsWith('SELECT')?{rows:stmt.all(...q.args)}:{rowsAffected:stmt.run(...q.args).changes}},
+ close(){db.close()}
+ }))
+ const {repo}=fake()
+ await repo.write({users:[await account('owner',pass,true)]})
+ const api=service(repo,adapter);t.after(()=>api.close())
+ const {data:{sid}}=await api.handle('/login',{name:'owner',pass})
+ assert.equal((await api.handle('/state',{rev:0,state:{count:17}},sid)).code,200)
+ assert.equal(JSON.parse((await api.handle('/me',{},sid)).data.state).count,17)
+})
