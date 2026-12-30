@@ -1,15 +1,15 @@
-# دانلود تمرین واژه‌ها | نسخهٔ آفلاین ۳.۰.۰
+# دانلود تمرین واژه‌ها | نسخهٔ ۳.۱.۰
 
 برای دریافت برنامه روی نام سیستم‌عامل بزنید. نیازی به دانلود سورس پروژه نیست.
 
-- [اندروید (APK)](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/3.0.0/Vocabulary-Android.apk)
-- [ویندوز (EXE)](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/3.0.0/Vocabulary-Windows.exe)
-- [مک (ZIP)](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/3.0.0/Vocabulary-macOS.zip)
-- [لینوکس (tar.gz)](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/3.0.0/Vocabulary-Linux.tar.gz)
+- [اندروید (APK)](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/3.1.0/Vocabulary-Android.apk)
+- [ویندوز (EXE)](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/3.1.0/Vocabulary-Windows.exe)
+- [مک (ZIP)](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/3.1.0/Vocabulary-macOS.zip)
+- [لینوکس (tar.gz)](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/3.1.0/Vocabulary-Linux.tar.gz)
 
-رمز تمرین‌ها را جداگانه از منتشرکننده بگیرید. نسخهٔ آفلاین بدون حساب و سرور کار می‌کند. در ویندوز، مک و لینوکس تمرین‌ها در مرورگر پیش‌فرض باز می‌شوند.
+رمز تمرین‌ها را جداگانه از منتشرکننده بگیرید. ورود به حساب لازم نیست. اولین مجوز به اینترنت نیاز دارد. برنامه وضعیت مجوز را از گیت‌هاب می‌گیرد و ناشر می‌تواند دسترسی را معلق، لغو یا دوباره فعال کند. در ویندوز، مک و لینوکس تمرین‌ها در مرورگر پیش‌فرض باز می‌شوند.
 
-[راهنمای نصب و مجوز](downloads/3.0.0/) · [انتشارها](https://github.com/mahdiarmehreganjam/Vocabulary-Practice/releases) · [هش فایل‌ها](downloads/3.0.0/SHA256SUMS.txt)
+[راهنمای نصب و مجوز](downloads/3.1.0/) · [انتشارها](https://github.com/mahdiarmehreganjam/Vocabulary-Practice/releases) · [هش فایل‌ها](downloads/3.1.0/SHA256SUMS.txt)
 
 ---
 

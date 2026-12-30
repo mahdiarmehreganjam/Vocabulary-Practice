@@ -1,11 +1,15 @@
-name: Publish offline 3.0.0
+name: Publish managed 3.1.0
 on:
   push:
     branches: [main]
     paths: ['.github/workflows/offline-3.yml']
   workflow_dispatch:
+  workflow_run:
+    workflows: ['Publish offline 3.0.0']
+    types: [completed]
 permissions:
   contents: write
+concurrency: managed-release-31
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -13,11 +17,16 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Verify downloads and attach installers
-        working-directory: downloads/3.0.0
+      - name: Verify packages and replace prior release
+        working-directory: downloads/3.1.0
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
           sha256sum --check SHA256SUMS.txt
-          gh release create v3.0.0 Vocabulary-Android.apk Vocabulary-Windows.exe Vocabulary-macOS.zip Vocabulary-Linux.tar.gz LICENSE.txt SHA256SUMS.txt --target "$GITHUB_SHA" --title 'تمرین واژه‌ها | نسخهٔ آفلاین ۳.۰.۰' --notes-file README.md --latest
+          if gh release view v3.0.0 >/dev/null 2>&1; then
+            gh release delete v3.0.0 --cleanup-tag --yes
+          fi
+          if ! gh release view v3.1.0 >/dev/null 2>&1; then
+            gh release create v3.1.0 Vocabulary-Android.apk Vocabulary-Windows.exe Vocabulary-macOS.zip Vocabulary-Linux.tar.gz LICENSE.txt SHA256SUMS.txt --target "$GITHUB_SHA" --title 'تمرین واژه‌ها | نسخهٔ ۳.۱.۰' --notes-file README.md --latest
+          fi
