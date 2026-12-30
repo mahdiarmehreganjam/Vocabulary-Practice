@@ -1,0 +1,23 @@
+name: Publish offline 3.0.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/offline-3.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify downloads and attach installers
+        working-directory: downloads/3.0.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          sha256sum --check SHA256SUMS.txt
+          gh release create v3.0.0 Vocabulary-Android.apk Vocabulary-Windows.exe Vocabulary-macOS.zip Vocabulary-Linux.tar.gz LICENSE.txt SHA256SUMS.txt --target "$GITHUB_SHA" --title 'تمرین واژه‌ها | نسخهٔ آفلاین ۳.۰.۰' --notes-file README.md --latest
