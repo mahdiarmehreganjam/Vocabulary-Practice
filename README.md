@@ -1,3 +1,18 @@
+# دانلود تمرین واژه‌ها | نسخهٔ آفلاین ۳.۰.۰
+
+برای دریافت برنامه روی نام سیستم‌عامل بزنید. نیازی به دانلود سورس پروژه نیست.
+
+- [اندروید (APK)](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/3.0.0/Vocabulary-Android.apk)
+- [ویندوز (EXE)](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/3.0.0/Vocabulary-Windows.exe)
+- [مک (ZIP)](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/3.0.0/Vocabulary-macOS.zip)
+- [لینوکس (tar.gz)](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/3.0.0/Vocabulary-Linux.tar.gz)
+
+رمز تمرین‌ها را جداگانه از منتشرکننده بگیرید. نسخهٔ آفلاین بدون حساب و سرور کار می‌کند. در ویندوز، مک و لینوکس تمرین‌ها در مرورگر پیش‌فرض باز می‌شوند.
+
+[راهنمای نصب و مجوز](downloads/3.0.0/) · [انتشارها](https://github.com/mahdiarmehreganjam/Vocabulary-Practice/releases) · [هش فایل‌ها](downloads/3.0.0/SHA256SUMS.txt)
+
+---
+
 # تمرین کلمات و واژه‌ها | نسخهٔ آنلاین ۲
 
 نسخه آمادهٔ استقرار برای ویندوز ۶۴ بیتی. هدف این نسخه اجرای یک سرویس مرکزی و چند برنامه دسکتاپ است. نصب نسخه‌های ۱ روی دستگاه‌های قبلی به‌خودی‌خود ورود آنلاین را اجباری نمی‌کند. داده‌های قبلی منتقل نمی‌شوند.
