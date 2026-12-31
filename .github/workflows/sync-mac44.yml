@@ -1,0 +1,40 @@
+name: Sync verified macOS 4.4 package
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/sync-mac44.yml']
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          d=downloads/4.4.0
+          gh release download v4.4.0 -p Vocabulary-macOS.pkg -D "$d"
+          echo "1b086a6ff903b4d5e99cb6db8342da7cc0cda4fdbdf3cbc75d92948c3b50b482  $d/Vocabulary-macOS.pkg" | sha256sum -c -
+          mkdir -p packaging/mac44
+          git mv "$d/Vocabulary-macOS.zip" packaging/mac44/input.zip
+          sed -i 's/^.*  Vocabulary-macOS.zip$/1b086a6ff903b4d5e99cb6db8342da7cc0cda4fdbdf3cbc75d92948c3b50b482  Vocabulary-macOS.pkg/' "$d/SHA256SUMS.txt"
+          (cd "$d" && sha256sum -c SHA256SUMS.txt)
+          python3 - <<'PY'
+          from pathlib import Path
+          for f in [Path("README.md"),Path("downloads/4.4.0/README.md")]:
+              s=f.read_text().replace("مک (ZIP)","مک (PKG، اپل سیلیکون و اینتل)").replace("https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/4.4.0/Vocabulary-macOS.zip","https://github.com/mahdiarmehreganjam/Vocabulary-Practice/releases/download/v4.4.0/Vocabulary-macOS.pkg")
+              s=s.replace("نسخهٔ ویندوز همراه با Java عرضه می‌شود.","نسخه‌های ویندوز و مک جاوای داخلی دارند.")
+              s=s.replace("مک با JDK 17 یا جدیدتر. ZIP را باز کنید و Vocabulary.app را به Applications منتقل کنید. اگر قبلاً Java نصب نکرده‌اید ابتدا JDK را نصب کنید.","مک با تراشهٔ اینتل یا اپل سیلیکون. نصب‌کنندهٔ PKG برنامه را در Applications می‌گذارد. Java 21 داخل خود برنامه است و جداگانه نصب نمی‌شود. این بسته گواهی Developer ID و تأیید اپل ندارد. ممکن است Gatekeeper مانع نصب شود.")
+              s=s.replace("سه بستهٔ دیگر روی دستگاه واقعی آزمایش نشده‌اند.","نصب و اجرای اولیه روی macOS در GitHub Actions برای هر دو معماری آزمایش شده است. اندروید و لینوکس روی دستگاه واقعی آزمایش نشده‌اند.")
+              f.write_text(s)
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md "$d" packaging/mac44/input.zip
+          git commit -m "Replace macOS ZIP with tested universal installer and refresh checksums"
+          git push origin HEAD:main
+          gh release upload v4.4.0 "$d/SHA256SUMS.txt" --clobber
+          gh release edit v4.4.0 --notes-file "$d/README.md"
+          gh release delete-asset v4.4.0 Vocabulary-macOS.zip --yes
