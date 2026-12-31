@@ -1,15 +1,17 @@
-# دانلود تمرین واژه‌ها | نسخهٔ ۳.۱.۰
+# تمرین واژه‌ها | نسخهٔ ۳.۲.۰
 
-برای دریافت برنامه روی نام سیستم‌عامل بزنید. نیازی به دانلود سورس پروژه نیست.
+تمرین‌ها در پنجرهٔ خود برنامه اجرا می‌شوند. برای نصب، بستهٔ دستگاه خود را بگیرید.
 
-- [اندروید (APK)](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/3.1.0/Vocabulary-Android.apk)
-- [ویندوز (EXE)](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/3.1.0/Vocabulary-Windows.exe)
-- [مک (ZIP)](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/3.1.0/Vocabulary-macOS.zip)
-- [لینوکس (tar.gz)](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/3.1.0/Vocabulary-Linux.tar.gz)
+- [ویندوز ۶۴ بیتی • نصب‌کنندهٔ EXE](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/3.2.0/Vocabulary-Windows.exe)
+- [اندروید • APK](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/3.2.0/Vocabulary-Android.apk)
+- [مک • برنامهٔ ZIP](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/3.2.0/Vocabulary-macOS.zip)
+- [دبیان و اوبونتو • DEB](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/3.2.0/Vocabulary-Linux.deb)
 
-رمز تمرین‌ها را جداگانه از منتشرکننده بگیرید. ورود به حساب لازم نیست. اولین مجوز به اینترنت نیاز دارد. برنامه وضعیت مجوز را از گیت‌هاب می‌گیرد و ناشر می‌تواند دسترسی را معلق، لغو یا دوباره فعال کند. در ویندوز، مک و لینوکس تمرین‌ها در مرورگر پیش‌فرض باز می‌شوند.
+محتوا روی دستگاه است. برای اولین مجوز به اینترنت و رمز برنامه نیاز دارید. وضعیت مجوز از گیت‌هاب بررسی می‌شود و ناشر می‌تواند آن را لغو یا معلق کند. در حالت آفلاین، آخرین وضعیت معتبر ملاک است. نام و رمز و کارنامه به گیت‌هاب فرستاده نمی‌شوند. سرویس میزبان مانند هر درخواست اینترنتی IP را دریافت می‌کند.
 
-[راهنمای نصب و مجوز](downloads/3.1.0/) · [انتشارها](https://github.com/mahdiarmehreganjam/Vocabulary-Practice/releases) · [هش فایل‌ها](downloads/3.1.0/SHA256SUMS.txt)
+برنامه هنگام اجرا، اتصال مجدد و هر ساعت حین تمرین، وجود نسخهٔ جدید را با بررسی امضای اعلان کنترل می‌کند. از دکمهٔ «بررسی نسخه» هم می‌توانید استفاده کنید. فقط با انتخاب دریافت، لینک دانلود در مرورگر یا دانلودکنندهٔ سیستم باز می‌شود. هیچ نسخه‌ای خودکار نصب نمی‌شود.
+
+[نصب و پیش‌نیازها](downloads/3.2.0/) · [کنترل فایل‌ها](downloads/3.2.0/SHA256SUMS.txt)
 
 ---
 
@@ -25,4 +27,3 @@
 - فقط یک نمونه سرویس اجرا کنید. نشست‌ها در حافظه‌اند، بعد از هشت ساعت یا راه‌اندازی مجدد باطل می‌شوند. تغییر رمز یا نقش و حذف حساب نشست‌های همان کاربر را در سرویس باطل می‌کند. مرورگر هر ۲۰ ثانیه وضعیت را می‌سنجد. مطالبی که قبلاً بارگذاری شده‌اند در قطع اینترنت ممکن است تا بستن صفحه باقی بمانند.
 - مدیرها اختیار یکسان برای افزودن و حذف، تغییر نقش و رمز دارند. حذف یا تنزل آخرین مدیر ممنوع است. فایل خصوصی را دستی ویرایش نکنید. دسترسی مستقیم به گیت‌هاب را فقط به مالک بدهید. دو درخواست خواندن در هر ورود و بازنویسی کل فایل در تغییرات، این طرح را برای گروه کوچک مناسب می‌کند. قبل از استفاده عمومی محدودیت درخواست بر اساس IP را در لبه، حفاظت دیسک و ثبت رویداد بدون بدنه درخواست یا توکن تنظیم کنید.
 - این بسته شامل بانک شخصی ۸۷۲ کارتی است. انتشار عمومی آن جدا از مجوز کد است. فایل web/cards.json از گیت کنار گذاشته شده و باید فقط در محیط خصوصی ساخت سرویس موجود باشد. در نسخهٔ دسکتاپ بانک از سرویس دریافت می‌شود.
-
