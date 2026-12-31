@@ -1,4 +1,4 @@
-name: Publish managed 4.2.0
+name: Publish managed 4.3.0
 on:
   push:
     branches: [main]
@@ -9,7 +9,7 @@ on:
     types: [completed]
 permissions:
   contents: write
-concurrency: managed-release-42
+concurrency: managed-release-43
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -18,12 +18,12 @@ jobs:
         with:
           persist-credentials: false
       - name: Verify packages and replace prior release
-        working-directory: downloads/4.2.0
+        working-directory: downloads/4.3.0
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
           sha256sum --check SHA256SUMS.txt
-          if ! gh release view v4.2.0 >/dev/null 2>&1; then
-            gh release create v4.2.0 Vocabulary-Android.apk Vocabulary-Windows.exe Vocabulary-macOS.zip Vocabulary-Linux.deb LICENSE.txt SHA256SUMS.txt --target "$GITHUB_SHA" --title 'تمرین واژه‌ها | نسخهٔ ۴.۲.۰' --notes-file README.md --latest
+          if ! gh release view v4.3.0 >/dev/null 2>&1; then
+            gh release create v4.3.0 Vocabulary-Android.apk Vocabulary-Windows.exe Vocabulary-macOS.zip Vocabulary-Linux.deb LICENSE.txt SHA256SUMS.txt --target "$GITHUB_SHA" --title 'تمرین واژه‌ها | نسخهٔ ۴.۳.۰' --notes-file README.md --latest
           fi
