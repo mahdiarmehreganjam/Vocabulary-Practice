@@ -4,7 +4,7 @@
 
 تمرین‌ها در پنجرهٔ خود برنامه اجرا می‌شوند. برای نصب، بستهٔ دستگاه خود را بگیرید.
 
-- [ویندوز ۶۴ بیتی • نصب‌کنندهٔ EXE](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/3.3.0/Vocabulary-Windows.exe)
+- [ویندوز ۶۴ بیتی • تنظیم خودکار وضوح • EXE](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/3.3.0/Vocabulary-Windows-Auto.exe)
 - [اندروید • APK](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/3.3.0/Vocabulary-Android.apk)
 - [مک • برنامهٔ ZIP](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/3.3.0/Vocabulary-macOS.zip)
 - [دبیان و اوبونتو • DEB](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/3.3.0/Vocabulary-Linux.deb)
