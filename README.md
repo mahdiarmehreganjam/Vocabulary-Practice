@@ -2,6 +2,8 @@
 
 [Mahdiar Mehregan Jam](https://www.linkedin.com/in/mahdiar-mehreganjam/)
 
+**اصلاح نصب ویندوز** — Defender برای نصب‌کنندهٔ اولیهٔ ۴.۴ هشدار داد. فایل قبلی را اجرا یا از قرنطینه خارج نکنید. نسخهٔ جدید را با [هش ثبت‌شده](https://github.com/mahdiarmehreganjam/Vocabulary-Practice/blob/main/downloads/4.4.0/SHA256SUMS.txt) تطبیق دهید. برنامه در مسیر جداگانه نصب می‌شود و میان‌بر جدید Vocabulary Practice نام دارد.
+
 در بخش انگلیسی ← تمرین املا، فقط حروف جاافتاده را بنویسید. هر حرف درست سهم جداگانه‌ای از نمره دارد. سه سطح آسان، متوسط و سخت در مجموع ۳۴۲ تمرین دارند.
 
 پس از ورود، یکی از سه کارت بالای صفحه را انتخاب کنید. در آزمون تصاعدی، سؤال‌ها از آسان به سخت مرتب می‌شوند. در پایان می‌توانید اشتباه‌ها را با فلش‌کارت مرور کنید. از همین مجموعه مرور یا آزمون را شروع کنید. نسخهٔ نصبی بدون WebView، با کنترل‌های اندروید روی گوشی و Java Swing روی دسکتاپ.
@@ -11,13 +13,15 @@
 - [مک (ZIP)](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/4.4.0/Vocabulary-macOS.zip)
 - [دبیان و اوبونتو (DEB)](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/4.4.0/Vocabulary-Linux.deb)
 
-این نسخه کنار ۳.۳ نصب می‌شود. سابقهٔ تمرین قبلی خودکار منتقل نمی‌شود. رمز قبلی معتبر است. برای دریافت اولین مجوز اینترنت لازم است. برنامهٔ دسکتاپ به Java نیاز دارد. [راهنمای نصب](https://github.com/mahdiarmehreganjam/Vocabulary-Practice/tree/main/downloads/4.4.0/)
+این نسخه کنار ۳.۳ نصب می‌شود. سابقهٔ تمرین قبلی خودکار منتقل نمی‌شود. رمز قبلی معتبر است. برای دریافت اولین مجوز اینترنت لازم است. نسخهٔ ویندوز همراه با Java عرضه می‌شود. [راهنمای نصب](https://github.com/mahdiarmehreganjam/Vocabulary-Practice/tree/main/downloads/4.4.0/)
 
 <details><summary>راهنمای نسخه‌های قبلی</summary>
 
 # مرور واژگان یازدهم | نسخهٔ ۳.۳.۰
 
 ناشر برنامه [Mahdiar Mehregan Jam](https://www.linkedin.com/in/mahdiar-mehreganjam/)
+
+**اصلاح نصب ویندوز** — Defender برای نصب‌کنندهٔ اولیهٔ ۴.۴ هشدار داد. فایل قبلی را اجرا یا از قرنطینه خارج نکنید. نسخهٔ جدید را با [هش ثبت‌شده](https://github.com/mahdiarmehreganjam/Vocabulary-Practice/blob/main/downloads/4.4.0/SHA256SUMS.txt) تطبیق دهید. برنامه در مسیر جداگانه نصب می‌شود و میان‌بر جدید Vocabulary Practice نام دارد.
 
 تمرین‌ها در پنجرهٔ خود برنامه اجرا می‌شوند. برای نصب، بستهٔ دستگاه خود را بگیرید.
 

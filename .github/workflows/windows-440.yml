@@ -1,0 +1,24 @@
+name: Refresh Windows installer for 4.4.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/windows-440.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - working-directory: downloads/4.4.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          sha256sum --check SHA256SUMS.txt
+          gh release view v4.4.0
+          gh release upload v4.4.0 Vocabulary-Windows.exe SHA256SUMS.txt --clobber
+          gh release edit v4.4.0 --notes-file README.md
