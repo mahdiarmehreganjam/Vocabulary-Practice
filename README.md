@@ -1,17 +1,19 @@
-# تمرین واژه‌ها | نسخهٔ ۳.۲.۰
+# مرور واژگان یازدهم | نسخهٔ ۳.۳.۰
+
+ناشر برنامه [Mahdiar Mehregan Jam](https://www.linkedin.com/in/mahdiar-mehreganjam/)
 
 تمرین‌ها در پنجرهٔ خود برنامه اجرا می‌شوند. برای نصب، بستهٔ دستگاه خود را بگیرید.
 
-- [ویندوز ۶۴ بیتی • نصب‌کنندهٔ EXE](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/3.2.0/Vocabulary-Windows.exe)
-- [اندروید • APK](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/3.2.0/Vocabulary-Android.apk)
-- [مک • برنامهٔ ZIP](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/3.2.0/Vocabulary-macOS.zip)
-- [دبیان و اوبونتو • DEB](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/3.2.0/Vocabulary-Linux.deb)
+- [ویندوز ۶۴ بیتی • نصب‌کنندهٔ EXE](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/3.3.0/Vocabulary-Windows.exe)
+- [اندروید • APK](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/3.3.0/Vocabulary-Android.apk)
+- [مک • برنامهٔ ZIP](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/3.3.0/Vocabulary-macOS.zip)
+- [دبیان و اوبونتو • DEB](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/3.3.0/Vocabulary-Linux.deb)
 
 محتوا روی دستگاه است. برای اولین مجوز به اینترنت و رمز برنامه نیاز دارید. وضعیت مجوز از گیت‌هاب بررسی می‌شود و ناشر می‌تواند آن را لغو یا معلق کند. در حالت آفلاین، آخرین وضعیت معتبر ملاک است. نام و رمز و کارنامه به گیت‌هاب فرستاده نمی‌شوند. سرویس میزبان مانند هر درخواست اینترنتی IP را دریافت می‌کند.
 
 برنامه هنگام اجرا، اتصال مجدد و هر ساعت حین تمرین، وجود نسخهٔ جدید را با بررسی امضای اعلان کنترل می‌کند. از دکمهٔ «بررسی نسخه» هم می‌توانید استفاده کنید. فقط با انتخاب دریافت، لینک دانلود در مرورگر یا دانلودکنندهٔ سیستم باز می‌شود. هیچ نسخه‌ای خودکار نصب نمی‌شود.
 
-[نصب و پیش‌نیازها](downloads/3.2.0/) · [کنترل فایل‌ها](downloads/3.2.0/SHA256SUMS.txt)
+[نصب و پیش‌نیازها](downloads/3.3.0/) · [کنترل فایل‌ها](downloads/3.3.0/SHA256SUMS.txt)
 
 ---
 
