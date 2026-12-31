@@ -1,0 +1,112 @@
+name: macOS universal PKG 4.4
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/mac44.yml']
+permissions: 
+  contents: read
+jobs:
+  runtime:
+    strategy:
+      matrix:
+        runner: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: |
+          set -eu
+          arch=$(uname -m)
+          java -version
+          jlink --add-modules java.desktop,java.logging,java.naming,java.management,jdk.crypto.ec,jdk.localedata,jdk.charsets,jdk.unsupported --include-locales=en,fa,ar --strip-debug --no-header-files --no-man-pages --output "$arch"
+          "$arch/bin/java" -version
+          tar czf runtime.tgz "$arch"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: runtime-${{ matrix.runner }}
+          path: runtime.tgz
+          retention-days: 2
+  package:
+    needs: runtime
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            downloads/4.4.0/Vocabulary-macOS.zip
+            packaging/mac44/
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: runtime-*
+          path: runtimes
+      - run: |
+          set -eu
+          zip=downloads/4.4.0/Vocabulary-macOS.zip
+          if [ ! -f "$zip" ]; then zip=packaging/mac44/input.zip; fi
+          echo "5ea349fe74d49a067bcdadb300fe1e3728efef352141fee191a8806b40d06dd2  $zip" | shasum -a 256 -c -
+          mkdir root
+          ditto -x -k "$zip" root
+          app=root/Vocabulary.app
+          res="$app/Contents/Resources"
+          for t in runtimes/*/runtime.tgz; do tar -xzf "$t" -C "$res"; done
+          for a in arm64 x86_64; do test -x "$res/$a/bin/java"; done
+          /usr/libexec/PlistBuddy -c 'Set :CFBundleVersion 40401' "$app/Contents/Info.plist"
+          clang -arch arm64 -arch x86_64 -mmacosx-version-min=13.0 -o "$app/Contents/MacOS/Vocabulary" packaging/mac44/launcher.c
+          codesign --force --deep --sign - "$app"
+          codesign --verify --deep --strict "$app"
+          pkgbuild --root root --install-location /Applications --identifier com.mahdiarmehreganjam.vocab4.pkg --version 4.4.1 --ownership recommended Vocabulary-macOS.pkg
+          shasum -a 256 Vocabulary-macOS.pkg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-installer
+          path: Vocabulary-macOS.pkg
+          retention-days: 7
+  test:
+    needs: package
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: mac-installer
+      - run: |
+          set -eu
+          sudo installer -pkg Vocabulary-macOS.pkg -target /
+          pkgutil --pkg-info com.mahdiarmehreganjam.vocab4.pkg
+          app=/Applications/Vocabulary.app
+          codesign --verify --deep --strict "$app"
+          rt="$app/Contents/Resources/$(uname -m)"
+          "$rt/bin/java" -version
+          env -u JAVA_HOME PATH=/usr/bin:/bin "$app/Contents/MacOS/Vocabulary" >launch.log 2>&1 &
+          pid=$!
+          sleep 9
+          cat launch.log
+          kill -0 "$pid"
+          ps -p "$pid" -o command= | grep -F "$rt/bin/java"
+          jcmd "$pid" Thread.print | grep AWT-EventQueue
+          kill "$pid"
+          echo "Passed on $(uname -m)"
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: mac-installer
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -eu
+          shasum -a 256 Vocabulary-macOS.pkg
+          gh release upload v4.4.0 Vocabulary-macOS.pkg --clobber
