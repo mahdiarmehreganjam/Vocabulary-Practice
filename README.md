@@ -1,15 +1,15 @@
-# مرور واژگان یازدهم • نسخهٔ ۴
+# مرور واژگان یازدهم • نسخهٔ ۴.۱
 
 [Mahdiar Mehregan Jam](https://www.linkedin.com/in/mahdiar-mehreganjam/)
 
-نسخهٔ نصبی بدون WebView، با کنترل‌های اندروید روی گوشی و Java Swing روی دسکتاپ.
+صفحهٔ ورود با تصویر کارت‌ها و قلم وزیرمتن به‌روز شد. نسخهٔ نصبی بدون WebView، با کنترل‌های اندروید روی گوشی و Java Swing روی دسکتاپ.
 
-- [ویندوز ۶۴ بیتی (EXE)](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/4.0.0/Vocabulary-Windows.exe)
-- [اندروید ۸ به بالا (APK)](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/4.0.0/Vocabulary-Android.apk)
-- [مک (ZIP)](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/4.0.0/Vocabulary-macOS.zip)
-- [دبیان و اوبونتو (DEB)](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/4.0.0/Vocabulary-Linux.deb)
+- [ویندوز ۶۴ بیتی (EXE)](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/4.1.0/Vocabulary-Windows.exe)
+- [اندروید ۸ به بالا (APK)](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/4.1.0/Vocabulary-Android.apk)
+- [مک (ZIP)](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/4.1.0/Vocabulary-macOS.zip)
+- [دبیان و اوبونتو (DEB)](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/4.1.0/Vocabulary-Linux.deb)
 
-این نسخه کنار ۳.۳ نصب می‌شود. سابقهٔ تمرین قبلی خودکار منتقل نمی‌شود. رمز قبلی معتبر است. برای دریافت اولین مجوز اینترنت لازم است. برنامهٔ دسکتاپ به Java نیاز دارد. [راهنمای نصب](https://github.com/mahdiarmehreganjam/Vocabulary-Practice/tree/main/downloads/4.0.0/)
+این نسخه کنار ۳.۳ نصب می‌شود. سابقهٔ تمرین قبلی خودکار منتقل نمی‌شود. رمز قبلی معتبر است. برای دریافت اولین مجوز اینترنت لازم است. برنامهٔ دسکتاپ به Java نیاز دارد. [راهنمای نصب](https://github.com/mahdiarmehreganjam/Vocabulary-Practice/tree/main/downloads/4.1.0/)
 
 <details><summary>راهنمای نسخه‌های قبلی</summary>
 
