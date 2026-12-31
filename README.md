@@ -1,3 +1,18 @@
+# مرور واژگان یازدهم • نسخهٔ ۴
+
+[Mahdiar Mehregan Jam](https://www.linkedin.com/in/mahdiar-mehreganjam/)
+
+نسخهٔ نصبی بدون WebView، با کنترل‌های اندروید روی گوشی و Java Swing روی دسکتاپ.
+
+- [ویندوز ۶۴ بیتی (EXE)](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/4.0.0/Vocabulary-Windows.exe)
+- [اندروید ۸ به بالا (APK)](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/4.0.0/Vocabulary-Android.apk)
+- [مک (ZIP)](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/4.0.0/Vocabulary-macOS.zip)
+- [دبیان و اوبونتو (DEB)](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/4.0.0/Vocabulary-Linux.deb)
+
+این نسخه کنار ۳.۳ نصب می‌شود. سابقهٔ تمرین قبلی خودکار منتقل نمی‌شود. رمز قبلی معتبر است. برای دریافت اولین مجوز اینترنت لازم است. برنامهٔ دسکتاپ به Java نیاز دارد. [راهنمای نصب](https://github.com/mahdiarmehreganjam/Vocabulary-Practice/tree/main/downloads/4.0.0/)
+
+<details><summary>راهنمای نسخه‌های قبلی</summary>
+
 # مرور واژگان یازدهم | نسخهٔ ۳.۳.۰
 
 ناشر برنامه [Mahdiar Mehregan Jam](https://www.linkedin.com/in/mahdiar-mehreganjam/)
@@ -29,3 +44,5 @@
 - فقط یک نمونه سرویس اجرا کنید. نشست‌ها در حافظه‌اند، بعد از هشت ساعت یا راه‌اندازی مجدد باطل می‌شوند. تغییر رمز یا نقش و حذف حساب نشست‌های همان کاربر را در سرویس باطل می‌کند. مرورگر هر ۲۰ ثانیه وضعیت را می‌سنجد. مطالبی که قبلاً بارگذاری شده‌اند در قطع اینترنت ممکن است تا بستن صفحه باقی بمانند.
 - مدیرها اختیار یکسان برای افزودن و حذف، تغییر نقش و رمز دارند. حذف یا تنزل آخرین مدیر ممنوع است. فایل خصوصی را دستی ویرایش نکنید. دسترسی مستقیم به گیت‌هاب را فقط به مالک بدهید. دو درخواست خواندن در هر ورود و بازنویسی کل فایل در تغییرات، این طرح را برای گروه کوچک مناسب می‌کند. قبل از استفاده عمومی محدودیت درخواست بر اساس IP را در لبه، حفاظت دیسک و ثبت رویداد بدون بدنه درخواست یا توکن تنظیم کنید.
 - این بسته شامل بانک شخصی ۸۷۲ کارتی است. انتشار عمومی آن جدا از مجوز کد است. فایل web/cards.json از گیت کنار گذاشته شده و باید فقط در محیط خصوصی ساخت سرویس موجود باشد. در نسخهٔ دسکتاپ بانک از سرویس دریافت می‌شود.
+
+</details>
