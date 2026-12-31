@@ -10,18 +10,18 @@
 
 - [ویندوز ۶۴ بیتی (EXE)](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/4.4.0/Vocabulary-Windows.exe)
 - [اندروید ۸ به بالا (APK)](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/4.4.0/Vocabulary-Android.apk)
-- [مک (ZIP)](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/4.4.0/Vocabulary-macOS.zip)
+- [مک (PKG، اپل سیلیکون و اینتل)](https://github.com/mahdiarmehreganjam/Vocabulary-Practice/releases/download/v4.4.0/Vocabulary-macOS.pkg)
 - [دبیان و اوبونتو (DEB)](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/4.4.0/Vocabulary-Linux.deb)
 
-این نسخه کنار ۳.۳ نصب می‌شود. سابقهٔ تمرین قبلی خودکار منتقل نمی‌شود. رمز قبلی معتبر است. برای دریافت اولین مجوز اینترنت لازم است. نسخهٔ ویندوز همراه با Java عرضه می‌شود. [راهنمای نصب](https://github.com/mahdiarmehreganjam/Vocabulary-Practice/tree/main/downloads/4.4.0/)
+این نسخه کنار ۳.۳ نصب می‌شود. سابقهٔ تمرین قبلی خودکار منتقل نمی‌شود. رمز قبلی معتبر است. برای دریافت اولین مجوز اینترنت لازم است. نسخه‌های ویندوز و مک جاوای داخلی دارند. [راهنمای نصب](https://github.com/mahdiarmehreganjam/Vocabulary-Practice/tree/main/downloads/4.4.0/)
 
 ## راهنمای نصب
 - ویندوز ۱۰ و ۱۱، ۶۴ بیتی. نصب‌کنندهٔ Inno Setup نسخهٔ ۴.۴.۰.۱ شامل Eclipse Temurin 21 است. نیازی به نصب جداگانهٔ Java نیست.
-- مک با JDK 17 یا جدیدتر. ZIP را باز کنید و Vocabulary.app را به Applications منتقل کنید. اگر قبلاً Java نصب نکرده‌اید ابتدا JDK را نصب کنید.
+- مک با تراشهٔ اینتل یا اپل سیلیکون. نصب‌کنندهٔ PKG برنامه را در Applications می‌گذارد. Java 21 داخل خود برنامه است و جداگانه نصب نمی‌شود. این بسته گواهی Developer ID و تأیید اپل ندارد. ممکن است Gatekeeper مانع نصب شود.
 - لینوکس در پوشهٔ دانلود دستور `sudo apt install ./Vocabulary-Linux.deb` را اجرا کنید تا پیش‌نیازها همراه برنامه نصب شوند.
 - اندروید به نصب Java یا مرورگر نیاز ندارد. APK با کلید توسعه‌دهنده امضا شده است. نسخهٔ ویندوز امضای Authenticode ندارد و نسخهٔ مک تأیید اپل ندارد. محدودیت امنیتی سیستم‌عامل ممکن است مانع اجرا شود. [هش بسته‌ها](SHA256SUMS.txt)
 
 ## امکانات
 مرور، جست‌وجو، فیلتر، آزمون، تطبیق مترادف و متضاد با انتخاب یا کشیدن روی سؤال، تمرین املا برای انگلیسی و ثبت وضعیت کارت‌ها. در دسکتاپ روی واژه برای مرور و روی علامت وضعیت برای ثبت پیشرفت کلیک کنید. داده‌های هر نام به‌صورت محلی ذخیره می‌شوند. آخرین مجوز معتبر هنگام قطع اینترنت حفظ می‌شود. ناشر می‌تواند دسترسی را تعلیق یا لغو کند. برنامه وضعیت امضاشدهٔ مجوز و نسخه را از گیت‌هاب دریافت می‌کند. نام و رمز به گیت‌هاب ارسال نمی‌شوند. برای دریافت به‌روزرسانی، صفحهٔ دانلود در مرورگر باز می‌شود. نصب خودکار انجام نمی‌شود.
 
-نسخهٔ ویندوز روی دستگاه سازنده آزمایش شده است. سه بستهٔ دیگر روی دستگاه واقعی آزمایش نشده‌اند.
+نسخهٔ ویندوز روی دستگاه سازنده آزمایش شده است. نصب و اجرای اولیه روی macOS در GitHub Actions برای هر دو معماری آزمایش شده است. اندروید و لینوکس روی دستگاه واقعی آزمایش نشده‌اند.

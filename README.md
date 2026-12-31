@@ -10,10 +10,10 @@
 
 - [ویندوز ۶۴ بیتی (EXE)](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/4.4.0/Vocabulary-Windows.exe)
 - [اندروید ۸ به بالا (APK)](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/4.4.0/Vocabulary-Android.apk)
-- [مک (ZIP)](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/4.4.0/Vocabulary-macOS.zip)
+- [مک (PKG، اپل سیلیکون و اینتل)](https://github.com/mahdiarmehreganjam/Vocabulary-Practice/releases/download/v4.4.0/Vocabulary-macOS.pkg)
 - [دبیان و اوبونتو (DEB)](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/4.4.0/Vocabulary-Linux.deb)
 
-این نسخه کنار ۳.۳ نصب می‌شود. سابقهٔ تمرین قبلی خودکار منتقل نمی‌شود. رمز قبلی معتبر است. برای دریافت اولین مجوز اینترنت لازم است. نسخهٔ ویندوز همراه با Java عرضه می‌شود. [راهنمای نصب](https://github.com/mahdiarmehreganjam/Vocabulary-Practice/tree/main/downloads/4.4.0/)
+این نسخه کنار ۳.۳ نصب می‌شود. سابقهٔ تمرین قبلی خودکار منتقل نمی‌شود. رمز قبلی معتبر است. برای دریافت اولین مجوز اینترنت لازم است. نسخه‌های ویندوز و مک جاوای داخلی دارند. [راهنمای نصب](https://github.com/mahdiarmehreganjam/Vocabulary-Practice/tree/main/downloads/4.4.0/)
 
 <details><summary>راهنمای نسخه‌های قبلی</summary>
 
