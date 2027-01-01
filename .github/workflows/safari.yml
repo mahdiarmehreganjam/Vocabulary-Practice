@@ -1,0 +1,64 @@
+name: Safari web app smoke test
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/safari.yml']
+permissions: {}
+jobs:
+  safari:
+    runs-on: macos-15-intel
+    timeout-minutes: 6
+    steps:
+      - name: Try Safari Add to Dock and open the installed app
+        continue-on-error: true
+        run: |
+          open -a Safari 'https://mahdiarmehreganjam.github.io/Vocabulary-Practice/'
+          sleep 10
+          osascript <<'APPLESCRIPT'
+          tell application "System Events"
+            tell process "Safari"
+              set frontmost to true
+              click (first menu item of menu "File" of menu bar 1 whose name starts with "Add to Dock")
+              delay 3
+              keystroke return
+            end tell
+          end tell
+          APPLESCRIPT
+          sleep 6
+          find "$HOME/Applications" -name '*.app' -maxdepth 1
+          app=$(find "$HOME/Applications" -maxdepth 1 -name '*.app' | head -1)
+          test -n "$app"
+          plutil -p "$app/Contents/Info.plist" | grep -i 'Vocabulary-Practice'
+          open "$app"
+          sleep 4
+          echo "Web app opened"
+      - name: Test live site with SafariDriver
+        run: |
+          safaridriver --version
+          sudo safaridriver --enable
+          safaridriver -p 4444 &
+          sleep 3
+          python3 -u - <<'PY'
+          import json,urllib.request as u,time,urllib.error
+          def req(path,data):
+              try:
+                  r=u.urlopen(u.Request('http://localhost:4444/session'+path,json.dumps(data).encode(),{'Content-Type':'application/json'}),timeout=65)
+                  return json.load(r)['value']
+              except urllib.error.HTTPError as e:
+                  print(e.read()[:500]);raise
+          sid='/'+req('',{'capabilities':{'alwaysMatch':{'browserName':'safari'}}})['sessionId']
+          req(sid+'/url',{'url':'https://mahdiarmehreganjam.github.io/Vocabulary-Practice/'})
+          def js(s):return req(sid+'/execute/sync',{'script':s,'args':[]})
+          print(js('return [document.title,navigator.userAgent,typeof study]'))
+          js("document.querySelector('#pass').value='invalid-test';document.querySelector('#unlock').requestSubmit()")
+          time.sleep(12)
+          print(js("return document.querySelector('#notice').textContent"))
+          js("window.audit=[];navigator.serviceWorker.ready.then(async r=>{for(let f of ['./','app.js','study.js','cards.bin','manifest.webmanifest'])if(await caches.match(f))window.audit.push(f)})")
+          time.sleep(4)
+          print('Cached:',js('return window.audit'))
+          assert js("return !!localStorage.getItem('vp44:license') && document.querySelector('#app').hidden")
+          assert js('return window.audit.length===5')
+          print('License, password rejection and cache OK')
+          req(sid+'/refresh',{})
+          print('Controlled:',js('return !!navigator.serviceWorker.controller'))
+          PY
