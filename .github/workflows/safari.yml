@@ -55,7 +55,7 @@ jobs:
           def js(s):return req(sid+'/execute/sync',{'script':s,'args':[]})
           print(js('return [document.title,navigator.userAgent,typeof study]'))
           js("document.querySelector('#pass').value='invalid-test';document.querySelector('#unlock').requestSubmit()")
-          time.sleep(12)
+          time.sleep(15)
           print(js("return document.querySelector('#notice').textContent"))
           js("window.audit=[];navigator.serviceWorker.ready.then(async r=>{for(let f of ['./','app.js','study.js','cards.bin','manifest.webmanifest'])if(await caches.match(f))window.audit.push(f)})")
           time.sleep(4)
@@ -64,6 +64,7 @@ jobs:
           assert js('return window.audit.length===5')
           print('License, password rejection and cache OK')
           req(sid+'/refresh',{})
-          print('Controlled:',js('return !!navigator.serviceWorker.controller'))
+          assert js('return !!navigator.serviceWorker.controller')
           PY
+
 
