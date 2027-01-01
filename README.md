@@ -1,6 +1,6 @@
 # مرور واژگان یازدهم • نسخهٔ ۴.۴
 
-[اجرای نسخهٔ وب و نصب روی دستگاه](https://mahdiarmehreganjam.github.io/Vocabulary-Practice/) · در Safari مک گزینهٔ File → Add to Dock را انتخاب کنید. اولین ورود بعد از نصب به اینترنت نیاز دارد.
+[اجرای نسخهٔ وب و نصب روی دستگاه](https://mahdiarmehreganjam.github.io/Vocabulary-Practice/)
 
 [Mahdiar Mehregan Jam](https://www.linkedin.com/in/mahdiar-mehreganjam/)
 
@@ -12,8 +12,19 @@
 
 - [ویندوز ۶۴ بیتی (EXE)](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/4.4.0/Vocabulary-Windows.exe)
 - [اندروید ۸ به بالا (APK)](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/4.4.0/Vocabulary-Android.apk)
+- [مک با Safari · افزودن به Dock](https://mahdiarmehreganjam.github.io/Vocabulary-Practice/)
 - [مک (PKG، اپل سیلیکون و اینتل)](https://github.com/mahdiarmehreganjam/Vocabulary-Practice/releases/download/v4.4.0/Vocabulary-macOS.pkg)
 - [دبیان و اوبونتو (DEB)](https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/downloads/4.4.0/Vocabulary-Linux.deb)
+
+## نصب روی مک با Safari
+
+در macOS Sonoma 14 یا جدیدتر، برای نصب نسخهٔ وب به فایل PKG یا جاوا نیازی ندارید.
+
+1. [مرور واژگان یازدهم](https://mahdiarmehreganjam.github.io/Vocabulary-Practice/) را در **Safari** باز کنید.
+2. از منوی **File** گزینهٔ **Add to Dock** را انتخاب کنید و روی **Add** بزنید.
+3. برنامه را از Dock باز کنید. برای اولین ورود به اینترنت وصل باشید و همان رمز مجموعه را وارد کنید.
+
+برنامه در پنجره‌ای مستقل باز می‌شود. پس از اولین ورود و ذخیره‌شدن فایل‌ها، می‌توانید آفلاین تمرین کنید. اگر مک فایل PKG را باز نکرد، از همین روش استفاده کنید.
 
 این نسخه کنار ۳.۳ نصب می‌شود. سابقهٔ تمرین قبلی خودکار منتقل نمی‌شود. رمز قبلی معتبر است. برای دریافت اولین مجوز اینترنت لازم است. نسخه‌های ویندوز و مک جاوای داخلی دارند. [راهنمای نصب](https://github.com/mahdiarmehreganjam/Vocabulary-Practice/tree/main/downloads/4.4.0/)
 
