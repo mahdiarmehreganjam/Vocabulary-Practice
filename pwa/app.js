@@ -5,7 +5,7 @@ async function license(){
  async function valid(v){return v&&Number.isSafeInteger(v.rev)&&await sub.verify({...alg,hash:'SHA-256'},key,Uint8Array.from(atob(v.sig),c=>c.charCodeAt(0)),enc('vocabulary-3.1|'+v.rev+'|'+v.state))}
  let v
  try{let old=JSON.parse(localStorage.getItem('vp44:license'));if(await valid(old))v=old}catch{}
- try{let r=await fetch('https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/license/status.json?t='+Math.floor(Date.now()/60000),{cache:'no-store',signal:AbortSignal.timeout(8000)}),n=await r.json();if(await valid(n)&&(!v||n.rev>=v.rev)){v=n;localStorage.setItem('vp44:license',JSON.stringify(v))}}catch{}
+ for(const url of ['https://raw.githubusercontent.com/mahdiarmehreganjam/Vocabulary-Practice/main/license/status.json','./status.json'])try{let r=await fetch(url+'?t='+Math.floor(Date.now()/60000),{cache:'no-store',signal:AbortSignal.timeout(4500)}),n=await r.json();if(await valid(n)&&(!v||n.rev>=v.rev)){v=n;localStorage.setItem('vp44:license',JSON.stringify(v));break}}catch{}
  return v?.state==='ACTIVE'
 }
 el('unlock').onsubmit=async e=>{
@@ -34,3 +34,4 @@ if('serviceWorker' in navigator){
  setInterval(()=>r.update().catch(()=>{}),3600000)
  })
 }
+
