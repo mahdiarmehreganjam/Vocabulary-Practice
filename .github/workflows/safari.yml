@@ -10,7 +10,7 @@ jobs:
     timeout-minutes: 6
     steps:
       - name: Try Safari Add to Dock and open the installed app
-        continue-on-error: true
+
         run: |
           open -a Safari 'https://mahdiarmehreganjam.github.io/Vocabulary-Practice/'
           sleep 10
@@ -32,6 +32,10 @@ jobs:
           open "$app"
           sleep 4
           echo "Web app opened"
+  driver:
+    runs-on: macos-15-intel
+    timeout-minutes: 4
+    steps:
       - name: Test live site with SafariDriver
         run: |
           safaridriver --version
@@ -62,3 +66,4 @@ jobs:
           req(sid+'/refresh',{})
           print('Controlled:',js('return !!navigator.serviceWorker.controller'))
           PY
+
