@@ -1,0 +1,23 @@
+name: Publish vocabulary PWA
+on:
+  push:
+    branches: [main]
+    paths: ['pwa/**','.github/workflows/pages.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: pwa
+          persist-credentials: false
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: pwa
+      - uses: actions/deploy-pages@v4

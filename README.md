@@ -1,5 +1,7 @@
 # مرور واژگان یازدهم • نسخهٔ ۴.۴
 
+[اجرای نسخهٔ وب و نصب روی دستگاه](https://mahdiarmehreganjam.github.io/Vocabulary-Practice/) · در Safari مک گزینهٔ File → Add to Dock را انتخاب کنید. اولین ورود بعد از نصب به اینترنت نیاز دارد.
+
 [Mahdiar Mehregan Jam](https://www.linkedin.com/in/mahdiar-mehreganjam/)
 
 **اصلاح نصب ویندوز** — Defender برای نصب‌کنندهٔ اولیهٔ ۴.۴ هشدار داد. فایل قبلی را اجرا یا از قرنطینه خارج نکنید. نسخهٔ جدید را با [هش ثبت‌شده](https://github.com/mahdiarmehreganjam/Vocabulary-Practice/blob/main/downloads/4.4.0/SHA256SUMS.txt) تطبیق دهید. برنامه در مسیر جداگانه نصب می‌شود و میان‌بر جدید Vocabulary Practice نام دارد.
